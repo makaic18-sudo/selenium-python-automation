@@ -15,7 +15,11 @@ send_button = driver.find_element("xpath", "//input[@type='text]")
 send_button.send_keys("one plus headphones")
 time.sleep(3)
 first_option = driver.find_element("xpath", "(//form[contains,(@class,'header-form-section')//a[1]])")
-print(f"first option of the search box:", {first_option.get_attribute("href")})
-print(f"first option of the search box text", {first_option.text})
-first_option.click()
-print(driver.current_url)
+for index, options in enumerate(first_option):
+    print(f"link is present in {index+1} option: {options.get_attribute('href')}")
+    print(f"link is present {index+1} options: {options.text}")
+    if "headphones" in options.text:
+        options.click()
+        break
+    else:
+        print("headphones options not found")
