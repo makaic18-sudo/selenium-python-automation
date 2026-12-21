@@ -1,11 +1,14 @@
 import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.options import Options
 options = Options()
 options.add_experimental_option("detach", True)
 driver = webdriver.Chrome(options = options)
 driver.get("https://www.flipkart.com/")
+WebDriverWait(driver, 5).until(EC.presence_of_all_elements_located(By.ID, "MyDynamicElement"))
 driver.implicitly_wait(3.5)
 driver.maximize_window()
 logout_closed_button = driver.find_element("xpath", "//button[text()='x']")
