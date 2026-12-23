@@ -17,6 +17,7 @@ logout_closed_button.click()
 send_button = driver.find_element("xpath", "//input[@type='text]")
 send_button.send_keys("one plus headphones")
 #time.sleep(3)
+WebDriverWait(driver, 2).until((EC.visibility_of_all_elements_located("xpath", "(//form[contains,(@class,'header-form-section')//a[1]])")))
 first_option = driver.find_element("xpath", "(//form[contains,(@class,'header-form-section')//a[1]])")
 for index, options in enumerate(first_option):
     print(f"link is present in {index+1} option: {options.get_attribute('href')}")
